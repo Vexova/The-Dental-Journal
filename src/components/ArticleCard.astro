@@ -1,0 +1,30 @@
+---
+import Logo from './Logo.astro';
+import { link, topics } from '../data/topics';
+import type { CollectionEntry } from 'astro:content';
+interface Props { article: CollectionEntry<'articles'>; large?: boolean }
+const { article: { id, data }, large } = Astro.props;
+---
+<article data-search={`${data.title} ${data.summary}`.toLowerCase()} class:list={['card', { large }]}>
+  <div class:list={['art', data.art]}><Logo view={data.art} /></div>
+  <div>
+    <p class="topic">{topics.find((t) => t.id === data.topic)!.name}</p>
+    <h3><a href={link(`/learn/${id}/`)}>{data.title}</a></h3>
+    <p>{data.summary}</p>
+  </div>
+</article>
+<style>
+  .card { position: relative; display: grid; gap: 1.2rem; align-content: start; }
+  .art { overflow: hidden; border-radius: 6px; aspect-ratio: 4 / 3; background: var(--navy); }
+  .art.roots, .art.whole { background: var(--rinse); }
+  .art.gap, .art.tips { background: var(--rinse); }
+  .art.brush { background: var(--blue); }
+  .art :global(svg) { width: 100%; height: 100%; display: block; transition: scale .5s ease; }
+  .card:hover .art :global(svg) { scale: 1.05; }
+  .topic { font-size: .9rem; color: var(--blue); margin-bottom: .35rem; }
+  h3 { font-size: 1.6rem; margin-bottom: .5rem; }
+  h3 a { color: inherit; text-decoration: none; }
+  h3 a::after { content: ''; position: absolute; inset: 0; }
+  .card:hover h3 a { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  .large h3 { font-size: clamp(2rem, 4vw, 2.9rem); }
+</style>

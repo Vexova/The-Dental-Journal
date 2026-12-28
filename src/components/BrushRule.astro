@@ -1,0 +1,12 @@
+---
+// Section divider: the logo's toothbrush, laid flat.
+import d from '../data/logo.json';
+---
+<div class="rule" aria-hidden="true"><span></span>
+  <svg viewBox="0 0 470 90"><g transform="translate(10 45) rotate(60.8) translate(-405 -757)" fill-rule="evenodd"><path d={d.brush} fill="var(--navy)" /><path d={d.blight} fill="var(--rinse)" /></g></svg>
+</div>
+<style>
+  .rule { display: flex; align-items: center; max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); }
+  span { flex: 1; height: 1px; background: var(--shade); }
+  svg { width: 190px; }
+</style>

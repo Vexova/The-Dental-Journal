@@ -1,0 +1,41 @@
+---
+import facts from '../data/facts.json';
+const n = 16, pts = 320;
+const path = Array.from({ length: pts }, (_, i) => {
+  const t = (i / pts) * Math.PI * 2, r = 188 + 10 * Math.cos(n * t);
+  return `${i ? 'L' : 'M'}${(200 + r * Math.cos(t)).toFixed(1)} ${(200 + r * Math.sin(t)).toFixed(1)}`;
+}).join('') + 'Z';
+---
+<div class="seal" data-facts={JSON.stringify(facts)}>
+  <svg viewBox="0 0 400 400" aria-hidden="true"><path d={path} /></svg>
+  <div class="in">
+    <h3>Did you know?</h3>
+    <div aria-live="polite"><p class="text">{facts[0].text}</p><p class="src">Source: <a href={facts[0].url}>{facts[0].source}</a></p></div>
+    <button type="button" hidden>Show another fact</button>
+  </div>
+</div>
+<style>
+  .seal { position: relative; width: min(100%, 460px); aspect-ratio: 1; display: grid; place-items: center; color: var(--ink); }
+  svg { position: absolute; inset: 0; fill: var(--page); transition: rotate .6s ease; }
+  .in { position: relative; width: 68%; text-align: center; }
+  h3 { font-size: clamp(1.6rem, 6vw, 2.2rem); margin-bottom: .6rem; }
+  .text { font-size: clamp(.95rem, 3.6vw, 1.1rem); line-height: 1.45; min-height: 5.8em; }
+  .src { font-size: .82rem; color: var(--slate); margin: .4rem 0 .7rem; }
+  button { font: 500 .92rem var(--sans); color: var(--page); background: var(--navy); border: 0; border-radius: 4px; padding: .7rem 1rem; cursor: pointer; }
+  button:hover { background: var(--blue); }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('.seal').forEach((el) => {
+    const facts = JSON.parse(el.dataset.facts!);
+    const btn = el.querySelector('button')!, a = el.querySelector('a')!, svg = el.querySelector('svg')!;
+    let i = 0;
+    btn.hidden = false;
+    btn.addEventListener('click', () => {
+      i++;
+      const f = facts[i % facts.length];
+      el.querySelector('.text')!.textContent = f.text;
+      a.textContent = f.source; a.href = f.url;
+      svg.style.rotate = `${i * 22.5}deg`;
+    });
+  });
+</script>

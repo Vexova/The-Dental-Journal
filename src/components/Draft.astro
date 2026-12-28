@@ -1,0 +1,8 @@
+---
+// Marks copy the organization still has to approve. Turn off in src/data/site.json.
+import site from '../data/site.json';
+---
+{site.showDraftTags && <span class="draft">Draft copy, needs approval</span>}
+<style>
+  .draft { display: inline-block; font: 500 .8rem/1 var(--sans); padding: .4rem .6rem; border: 1px dashed currentColor; border-radius: 4px; margin-top: 1rem; }
+</style>

@@ -1,0 +1,56 @@
+---
+// Interactive cross-section. The outline is the logo's tooth; the inner layers follow it.
+import logo from '../data/logo.json';
+import layers from '../data/tooth-layers.json';
+import parts from '../data/tooth-parts.json';
+import { link } from '../data/topics';
+---
+<section class="map" aria-labelledby="map-h">
+  <svg viewBox="0 130 625 660" aria-hidden="true">
+    <defs>
+      <clipPath id="above"><rect x="0" y="0" width="722" height="470" /></clipPath>
+      <clipPath id="below"><rect x="0" y="470" width="722" height="400" /></clipPath>
+      <clipPath id="frame"><rect x="0" y="130" width="625" height="660" rx="8" /></clipPath>
+    </defs>
+    <g clip-path="url(#frame)">
+      <path data-part="gum" d="M-5 480C30 440 70 440 110 470L500 470C530 430 590 430 630 475V800H-5Z" />
+      <path data-part="cementum" d={logo.tooth} clip-path="url(#below)" />
+      <path data-part="enamel" d={logo.tooth} clip-path="url(#above)" />
+      <path data-part="dentin" d={layers.dentin} />
+      <path data-part="pulp" d={layers.pulp} />
+    </g>
+  </svg>
+  <div>
+    <h2 id="map-h">Look inside a tooth</h2>
+    <p class="hint">Choose a part to see what it does.</p>
+    <div class="btns">{parts.map((p, i) => <button type="button" data-id={p.id} aria-pressed={i === 0 ? 'true' : 'false'}>{p.name}</button>)}</div>
+    <div class="info" aria-live="polite">{parts.map((p, i) => <div data-info={p.id} hidden={i !== 0}><h3>{p.name}</h3><p>{p.text}</p><p><a href={link(`/learn/${p.article}/`)}>{p.cta}</a></p></div>)}</div>
+    <p class="src">Simplified drawing. Source: <a href="https://medlineplus.gov/toothdisorders.html">MedlinePlus</a></p>
+  </div>
+</section>
+<style>
+  .map { display: grid; grid-template-columns: 1fr 1.15fr; gap: 2.5rem clamp(2rem, 7vw, 6rem); align-items: center; }
+  svg { width: 100%; max-height: 560px; }
+  path { cursor: pointer; transition: fill .25s; }
+  [data-part='gum'] { fill: var(--rinse); } [data-part='cementum'] { fill: #b9bcbd; }
+  [data-part='enamel'] { fill: #fff; stroke: var(--navy); stroke-width: 2; } [data-part='dentin'] { fill: var(--shade); } [data-part='pulp'] { fill: #93a9cb; }
+  path.on { fill: var(--navy); }
+  h2 { margin-bottom: .6rem; } .hint, .src { color: var(--slate); }
+  .btns { display: flex; flex-wrap: wrap; gap: .6rem; margin: 1.4rem 0 1.8rem; }
+  .info { min-height: 10.5rem; }
+  h3 { font-size: 1.7rem; margin-bottom: .5rem; }
+  .info p { max-width: 46ch; } .info p + p { margin-top: .7rem; }
+  .src { font-size: .9rem; }
+  @media (max-width: 760px) { .map { grid-template-columns: 1fr; } svg { max-height: 380px; } }
+</style>
+<script>
+  const map = document.querySelector<HTMLElement>('.map')!;
+  const pick = (id: string) => {
+    map.querySelectorAll('path[data-part]').forEach((p) => p.classList.toggle('on', p.getAttribute('data-part') === id));
+    map.querySelectorAll<HTMLElement>('[data-info]').forEach((d) => (d.hidden = d.dataset.info !== id));
+    map.querySelectorAll<HTMLElement>('button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+  };
+  map.querySelectorAll<HTMLElement>('button').forEach((b) => b.addEventListener('click', () => pick(b.dataset.id!)));
+  map.querySelectorAll('path[data-part]').forEach((p) => p.addEventListener('click', () => pick(p.getAttribute('data-part')!)));
+  pick('enamel');
+</script>

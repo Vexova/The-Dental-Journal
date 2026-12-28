@@ -1,0 +1,73 @@
+---
+// Sends through Web3Forms once web3formsAccessKey is set in src/data/site.json.
+// Until then the form says plainly that nothing is sent.
+import site from '../data/site.json';
+import { link } from '../data/topics';
+interface Field { name: string; label: string; type?: 'text' | 'email' | 'textarea' | 'select'; options?: string[]; optional?: boolean; help?: string; auto?: string }
+interface Props { id: string; subject: string; fields: Field[]; button: string; ageCheck?: boolean }
+const { id, subject, fields, button, ageCheck } = Astro.props;
+const key = site.web3formsAccessKey;
+---
+<form id={`${id}-form`} action="https://api.web3forms.com/submit" method="POST" data-ready={key ? 'yes' : 'no'}>
+  {!key && <p class="note"><strong>This form isn't connected yet, so it can't send messages.</strong> For now, please <a href={site.instagramMessage}>message us on Instagram</a>.</p>}
+  <input type="hidden" name="access_key" value={key} />
+  <input type="hidden" name="subject" value={`${subject} | ${site.name} website`} />
+  <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+  <p class="req">Fill in every field unless it says optional.</p>
+  {fields.map((f) => {
+    const fid = `${id}-${f.name}`, common = { id: fid, name: f.name, required: !f.optional, 'aria-describedby': `${f.help ? `${fid}-help ` : ''}${fid}-err` };
+    return (
+      <div class="field">
+        <label for={fid}>{f.label}{f.optional && ' (optional)'}</label>
+        {f.help && <p class="help" id={`${fid}-help`}>{f.help}</p>}
+        {f.type === 'textarea' ? <textarea {...common} rows="5" maxlength="3000"></textarea>
+          : f.type === 'select' ? <select {...common}><option value="">Choose one</option>{f.options!.map((o) => <option>{o}</option>)}</select>
+          : <input {...common} type={f.type ?? 'text'} autocomplete={f.auto as any} maxlength="200" />}
+        <p class="err" id={`${fid}-err`}></p>
+      </div>);
+  })}
+  {ageCheck && <div class="field"><label class="check"><input type="checkbox" name="age_confirmation" value="Confirmed" id={`${id}-age`} required aria-describedby={`${id}-age-err`} /> <span>I'm 18 or older, or a parent or guardian has agreed to me sending this.</span></label><p class="err" id={`${id}-age-err`}></p></div>}
+  <button class="btn" type="submit">{button}</button>
+  <p class="help">See how we handle what you send in our <a href={link('/privacy/')}>privacy notes</a>.</p>
+  <p class="status" role="status" tabindex="-1"></p>
+</form>
+<style>
+  form { max-width: 620px; }
+  .note { background: var(--rinse); padding: 1rem 1.2rem; border-radius: 6px; margin-bottom: 1.4rem; } .note a { color: var(--ink); }
+  .trap { display: none; } .req { color: var(--slate); margin-bottom: 1.3rem; }
+  .field { margin-bottom: 1.3rem; } label { font-weight: 500; }
+  .help { font-size: .94rem; color: var(--slate); }
+  input:not([type='checkbox']), select, textarea { margin-top: .35rem; width: 100%; }
+  .check { display: flex; gap: .7rem; align-items: start; font-weight: 400; } .check input { width: 1.3rem; height: 1.3rem; margin: .2rem 0 0; flex: none; accent-color: var(--navy); }
+  .err { color: var(--error); font-weight: 500; font-size: .95rem; } .err:not(:empty)::before { content: '! '; }
+  [aria-invalid='true'] { border-color: var(--error); outline-color: var(--error); }
+  .btn { margin-bottom: .8rem; }
+  .status:not(:empty) { margin-top: 1rem; padding: 1rem 1.2rem; border: 1px solid var(--navy); border-radius: 6px; } .status.bad { border-color: var(--error); }
+</style>
+<script>
+  type C = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
+  document.querySelectorAll<HTMLFormElement>('form[data-ready]').forEach((form) => {
+    form.noValidate = true;
+    const status = form.querySelector<HTMLElement>('.status')!, btn = form.querySelector<HTMLButtonElement>('.btn')!, label = btn.textContent!;
+    const controls = [...form.querySelectorAll<C>('.field input, .field select, .field textarea')];
+    const check = (c: C) => {
+      const blank = c.required && (c instanceof HTMLInputElement && c.type === 'checkbox' ? !c.checked : !c.value.trim());
+      const msg = blank ? (c.type === 'checkbox' ? 'Please confirm this before sending.' : c instanceof HTMLSelectElement ? 'Please choose one.' : 'Please fill this in.') : c.type === 'email' && !c.validity.valid ? 'Enter an email address like name@example.com.' : '';
+      document.getElementById(`${c.id}-err`)!.textContent = msg; c.setAttribute('aria-invalid', String(!!msg)); return !msg;
+    };
+    controls.forEach((c) => c.addEventListener('input', () => { if (c.getAttribute('aria-invalid') === 'true') check(c); }));
+    const tell = (t: string, bad = false) => { status.textContent = t; status.classList.toggle('bad', bad); status.focus(); };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault(); status.textContent = '';
+      const bad = controls.filter((c) => !check(c)); if (bad.length) { bad[0].focus(); return; }
+      if (form.dataset.ready !== 'yes') { tell("Your message was not sent, because this form isn't connected yet. Your text is still here, so you can copy it into an Instagram message.", true); return; }
+      btn.disabled = true; btn.textContent = 'Sending…';
+      try {
+        const r = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
+        const j = await r.json(); if (!r.ok || !j.success) throw new Error();
+        form.reset(); controls.forEach((c) => c.removeAttribute('aria-invalid')); tell('Thank you. Your message has been sent, and we will reply by email.');
+      } catch { tell("Sorry, that didn't send. Your text is still here. Please try again, or message us on Instagram.", true); }
+      btn.disabled = false; btn.textContent = label;
+    });
+  });
+</script>

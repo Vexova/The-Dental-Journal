@@ -1,0 +1,19 @@
+---
+// Drawn from the organization's logo. Every crop below comes from the same artwork.
+import d from '../data/logo.json';
+interface Props { view?: 'full' | 'mark' | 'crown' | 'roots' | 'brush' | 'whole' | 'gap' | 'shine' | 'tips'; label?: string; brushOnly?: boolean; top?: boolean; class?: string }
+const { view = 'full', label, brushOnly = false, top = false, class: cls } = Astro.props;
+const boxes = {
+  full: '60 30 605 750', mark: '60 150 605 630', whole: '-60 120 830 700',
+  crown: '60 130 520 400', roots: '40 400 540 400', brush: '330 300 420 330',
+  gap: '390 330 260 260', shine: '70 160 260 240', tips: '60 540 330 250',
+};
+---
+<svg viewBox={boxes[view]} class={cls} role={label ? 'img' : undefined} aria-label={label} aria-hidden={label ? undefined : 'true'} fill-rule="evenodd" preserveAspectRatio={top ? 'xMidYMin slice' : 'xMidYMid slice'}>
+  {!brushOnly && <><path class="shade" d={d.tooth} /><path class="light" d={d.light} /><path class="shine" d={d.hi} /></>}
+  {view !== 'crown' && view !== 'roots' && <><path class="shade" d={d.brush} /><path class="light" d={d.blight} /></>}
+  {view === 'full' && <path class="shine" d={d.text} />}
+</svg>
+<style>
+  .shade { fill: var(--shade); } .light { fill: var(--enamel); } .shine { fill: #fff; }
+</style>
