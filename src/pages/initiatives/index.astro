@@ -1,0 +1,24 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import Draft from '../../components/Draft.astro';
+import { link } from '../../data/topics';
+const all = (await getCollection('initiatives')).sort((a, b) => a.data.order - b.data.order);
+const done = all.filter((i) => i.data.status === 'completed'), ahead = all.filter((i) => i.data.status !== 'completed');
+const label = { planned: 'Planned', 'in-progress': 'Under way', completed: 'Completed' };
+---
+<Base title="Initiatives" description="What The Dental Journal is planning: educational media, conversations with dentists, and community outreach.">
+  <PageHead title={done.length ? 'Our initiatives' : "We're just getting started"} intro={done.length ? "What we've done so far, and what comes next." : "Our in-person projects haven't launched yet. This is where we plan to put our energy, and where results will appear once there are some to share."} />
+  {done.length > 0 && <div class="wrap done"><h2>What we've done</h2><div class="grid">{done.map((i) => <article>{i.data.photo && <img src={link(i.data.photo)} alt={i.data.photoAlt} loading="lazy" />}<h3><a href={link(`/initiatives/${i.id}/`)}>{i.data.title}</a></h3><p>{i.data.summary}</p></article>)}</div></div>}
+  {ahead.length > 0 && <div class="wrap">
+    <h2>Where we're headed</h2>
+    <dl class="rows">{ahead.map((i) => <div><dt>{i.data.title}</dt><dd><strong>{label[i.data.status]}.</strong> {i.data.summary}</dd></div>)}</dl>
+    {ahead.some((i) => i.data.draft) && <Draft />}
+    <div class="actions"><a class="btn" href={link('/get-involved/')}>Help shape these</a></div>
+  </div>}
+</Base>
+<style>
+  h2 { margin-bottom: 2rem; } .done { padding-bottom: 0; } .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 2.5rem; }
+  img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 6px; margin-bottom: 1rem; } h3 { font-size: 1.6rem; margin-bottom: .4rem; }
+</style>

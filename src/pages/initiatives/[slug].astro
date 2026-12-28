@@ -1,0 +1,23 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import { link } from '../../data/topics';
+export async function getStaticPaths() {
+  const done = await getCollection('initiatives', (i) => i.data.status === 'completed');
+  return done.map((item) => ({ params: { slug: item.id }, props: { item } }));
+}
+const { item } = Astro.props;
+const { data } = item;
+const { Content } = await render(item);
+---
+<Base title={data.title} description={data.summary}>
+  <PageHead title={data.title} intro={data.summary} />
+  <div class="wrap">
+    {data.date && <p>{data.date.toLocaleDateString('en-US', { dateStyle: 'long', timeZone: 'UTC' })}</p>}
+    {data.photo && <img src={link(data.photo)} alt={data.photoAlt} />}
+    <div class="body"><Content /></div>
+    <p><a href={link('/initiatives/')}>All initiatives</a></p>
+  </div>
+</Base>
+<style>img { width: 100%; max-width: 860px; border-radius: 6px; margin: 1.5rem 0; } .body { max-width: 66ch; margin: 1.5rem 0; } .body :global(p + p) { margin-top: 1rem; }</style>
