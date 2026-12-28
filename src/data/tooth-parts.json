@@ -1,0 +1,37 @@
+[
+  {
+    "id": "enamel",
+    "name": "Enamel",
+    "text": "The hard outer surface of the crown, the part of the tooth you can see. Acid from bacteria can pull minerals out of it.",
+    "article": "early-tooth-decay",
+    "cta": "How decay begins"
+  },
+  {
+    "id": "dentin",
+    "name": "Dentin",
+    "text": "The hard, yellowish layer just beneath the enamel. It is harder than bone.",
+    "article": "how-to-brush",
+    "cta": "How to protect it"
+  },
+  {
+    "id": "pulp",
+    "name": "Pulp",
+    "text": "The soft tissue at the centre. It holds the nerves and blood vessels that give the tooth feeling.",
+    "article": "early-tooth-decay",
+    "cta": "What happens when decay goes deep"
+  },
+  {
+    "id": "cementum",
+    "name": "Cementum",
+    "text": "The hard tissue that covers the root and helps keep the tooth in place.",
+    "article": "flossing",
+    "cta": "Clean where the brush stops"
+  },
+  {
+    "id": "gum",
+    "name": "Gum",
+    "text": "The tissue that surrounds the base of the tooth. Healthy gums help support it.",
+    "article": "gum-disease",
+    "cta": "Signs of gum disease"
+  }
+]

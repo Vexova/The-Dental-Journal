@@ -1,0 +1,37 @@
+[
+  {
+    "title": "Set the angle",
+    "text": "Hold a soft-bristled brush at about 45 degrees, with the bristles pointing toward the gumline.",
+    "x": 0,
+    "y": 0,
+    "rotate": 0
+  },
+  {
+    "title": "Use small, gentle strokes",
+    "text": "Move the brush back and forth, about one tooth wide at a time. Let the bristles do the work. Hard scrubbing can hurt your gums.",
+    "x": -40,
+    "y": -90,
+    "rotate": -8
+  },
+  {
+    "title": "Cover every side",
+    "text": "Clean the outer surfaces, the inner surfaces and the chewing surfaces of each tooth.",
+    "x": -60,
+    "y": -190,
+    "rotate": -28
+  },
+  {
+    "title": "Turn the brush for front teeth",
+    "text": "Tilt the brush upright behind your front teeth and make several small up-and-down strokes.",
+    "x": 0,
+    "y": -20,
+    "rotate": -30
+  },
+  {
+    "title": "Brush your tongue",
+    "text": "Finish with a gentle brush of your tongue.",
+    "x": -30,
+    "y": 60,
+    "rotate": 48
+  }
+]

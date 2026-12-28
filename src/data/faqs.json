@@ -1,0 +1,50 @@
+[
+  {
+    "question": "How often should I see a dentist?",
+    "answer": "Ask your dentist what suits you. Regular check-ups matter because problems like early decay can be found before you feel them.",
+    "source": "NIDCR, Tooth Decay",
+    "url": "https://www.nidcr.nih.gov/health-info/tooth-decay"
+  },
+  {
+    "question": "Is it a problem if my gums bleed when I brush?",
+    "answer": "Gums that bleed easily can be a sign of gum disease. Caught early, it can often be reversed with daily brushing and flossing. Book a visit with a dentist to have it checked.",
+    "source": "NIDCR, Gum Disease",
+    "url": "https://www.nidcr.nih.gov/health-info/gum-disease"
+  },
+  {
+    "question": "What does fluoride do?",
+    "answer": "Fluoride can prevent decay from getting worse, and can stop or reverse it at an early stage. It is found in fluoride toothpaste and in fluoridated tap water.",
+    "source": "NIDCR, Tooth Decay",
+    "url": "https://www.nidcr.nih.gov/health-info/tooth-decay"
+  },
+  {
+    "question": "What if string floss is hard for me to use?",
+    "answer": "Try a floss holder, a water flosser, small interdental brushes, or a plastic or wooden pick. The aim is to clean between your teeth once a day, whichever tool you use.",
+    "source": "NIDCR, Oral Hygiene",
+    "url": "https://www.nidcr.nih.gov/health-info/oral-hygiene"
+  },
+  {
+    "question": "When should a child first see a dentist?",
+    "answer": "By their first birthday, or within six months of their first tooth.",
+    "source": "American Academy of Pediatrics",
+    "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Toothbrushing-Tips-for-Young-Children.aspx"
+  },
+  {
+    "question": "Do I need a mouthguard?",
+    "answer": "It's a good idea if you play an organized sport, or do activities like skateboarding or snowboarding. A dentist can help you choose one.",
+    "source": "MouthHealthy, American Dental Association",
+    "url": "https://www.mouthhealthy.org/life-stages/teens/dental-concerns-for-teens"
+  },
+  {
+    "question": "What are dental sealants?",
+    "answer": "They are thin protective coatings painted onto the chewing surfaces of back teeth. They block germs and food that cause cavities, and work best soon after adult molars come in.",
+    "source": "CDC, About Dental Sealants",
+    "url": "https://www.cdc.gov/oral-health/prevention/about-dental-sealants.html"
+  },
+  {
+    "question": "Can The Dental Journal give me dental advice?",
+    "answer": "No. We share general education from sources we list. For anything about your own mouth, please ask a dentist.",
+    "source": "",
+    "url": ""
+  }
+]

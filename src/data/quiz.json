@@ -1,0 +1,98 @@
+[
+  {
+    "question": "How does early tooth decay usually feel?",
+    "options": [
+      "A sharp pain when chewing",
+      "Like nothing at all",
+      "A dull ache at night"
+    ],
+    "answer": 2,
+    "explanation": "Early decay usually has no symptoms, which is why check-ups matter.",
+    "source": "NIDCR",
+    "url": "https://www.nidcr.nih.gov/health-info/tooth-decay"
+  },
+  {
+    "question": "How long should you brush each time?",
+    "options": [
+      "One minute",
+      "Two minutes",
+      "Five minutes"
+    ],
+    "answer": 2,
+    "explanation": "The ADA recommends two minutes, twice a day, with a soft-bristled brush.",
+    "source": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes"
+  },
+  {
+    "question": "What can happen to early decay, before a cavity forms?",
+    "options": [
+      "It can be stopped or reversed",
+      "It always becomes a cavity",
+      "It needs a filling straight away"
+    ],
+    "answer": 1,
+    "explanation": "Enamel can repair itself using minerals from saliva and fluoride.",
+    "source": "NIDCR",
+    "url": "https://www.nidcr.nih.gov/health-info/tooth-decay"
+  },
+  {
+    "question": "When should you replace your toothbrush?",
+    "options": [
+      "Once a year",
+      "When it changes colour",
+      "Every three to four months"
+    ],
+    "answer": 3,
+    "explanation": "Replace it sooner if the bristles are frayed or matted. Worn bristles clean less well.",
+    "source": "ADA",
+    "url": "https://www.ada.org/resources/ada-library/oral-health-topics/toothbrushes"
+  },
+  {
+    "question": "What is the most significant risk factor for gum disease?",
+    "options": [
+      "Drinking cold water",
+      "Smoking or tobacco use",
+      "Brushing before bed"
+    ],
+    "answer": 2,
+    "explanation": "Tobacco also slows healing and can make gum treatment less successful.",
+    "source": "NIDCR",
+    "url": "https://www.nidcr.nih.gov/health-info/gum-disease"
+  },
+  {
+    "question": "Which part of the tooth contains nerves and blood vessels?",
+    "options": [
+      "Enamel",
+      "Dentin",
+      "Pulp"
+    ],
+    "answer": 3,
+    "explanation": "The pulp is the soft tissue at the centre of the tooth.",
+    "source": "MedlinePlus",
+    "url": "https://medlineplus.gov/toothdisorders.html"
+  },
+  {
+    "question": "What do dental sealants do?",
+    "options": [
+      "Whiten the front teeth",
+      "Block germs and food on back teeth",
+      "Straighten crooked teeth"
+    ],
+    "answer": 2,
+    "explanation": "Sealants are thin protective coatings on the chewing surfaces of back teeth.",
+    "source": "CDC",
+    "url": "https://www.cdc.gov/oral-health/prevention/about-dental-sealants.html"
+  },
+  {
+    "question": "Is a dry mouth a normal part of getting older?",
+    "options": [
+      "Yes, for everyone",
+      "No, it has a cause worth finding",
+      "Only after age 80"
+    ],
+    "answer": 2,
+    "explanation": "Medicines are a common cause. A dentist or doctor can help find out what's behind it.",
+    "source": "NIDCR",
+    "url": "https://www.nidcr.nih.gov/health-info/dry-mouth"
+  }
+]

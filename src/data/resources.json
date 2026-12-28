@@ -1,0 +1,93 @@
+[
+  {
+    "audience": "Everyone",
+    "items": [
+      {
+        "title": "MouthHealthy",
+        "publisher": "American Dental Association",
+        "description": "A large A to Z of dental topics, written for patients.",
+        "url": "https://www.mouthhealthy.org/"
+      },
+      {
+        "title": "Oral health",
+        "publisher": "CDC",
+        "description": "Prevention advice and US public health data.",
+        "url": "https://www.cdc.gov/oral-health/"
+      },
+      {
+        "title": "Finding dental care",
+        "publisher": "NIDCR",
+        "description": "Where to look for free or low-cost care in the US.",
+        "url": "https://www.nidcr.nih.gov/health-info/finding-dental-care"
+      },
+      {
+        "title": "Oral health fact sheet",
+        "publisher": "World Health Organization",
+        "description": "The global picture, in one page.",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/oral-health"
+      }
+    ]
+  },
+  {
+    "audience": "Parents and young children",
+    "items": [
+      {
+        "title": "Healthy habits for babies and kids",
+        "publisher": "MouthHealthy",
+        "description": "Caring for teeth from the very first one.",
+        "url": "https://www.mouthhealthy.org/en/life-stages/babies-and-kids/healthy-habits-babies-and-kids"
+      },
+      {
+        "title": "Toothbrushing tips for young children",
+        "publisher": "American Academy of Pediatrics",
+        "description": "Practical help for the nightly routine.",
+        "url": "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Toothbrushing-Tips-for-Young-Children.aspx"
+      }
+    ]
+  },
+  {
+    "audience": "Teens",
+    "items": [
+      {
+        "title": "Dental concerns for teens",
+        "publisher": "MouthHealthy",
+        "description": "Mouthguards, nicotine and other common questions.",
+        "url": "https://www.mouthhealthy.org/life-stages/teens/dental-concerns-for-teens"
+      },
+      {
+        "title": "Mouthguards",
+        "publisher": "MouthHealthy",
+        "description": "Types of mouthguard and how to choose.",
+        "url": "https://www.mouthhealthy.org/all-topics-a-z/mouthguards"
+      }
+    ]
+  },
+  {
+    "audience": "Older adults and caregivers",
+    "items": [
+      {
+        "title": "Oral health and older adults",
+        "publisher": "NIDCR",
+        "description": "Topics and printable guides, including help for caregivers.",
+        "url": "https://www.nidcr.nih.gov/health-info/for-older-adults"
+      },
+      {
+        "title": "Dry mouth",
+        "publisher": "NIDCR",
+        "description": "Causes, symptoms and what can help.",
+        "url": "https://www.nidcr.nih.gov/health-info/dry-mouth"
+      }
+    ]
+  },
+  {
+    "audience": "Educators",
+    "items": [
+      {
+        "title": "Lesson plans",
+        "publisher": "MouthHealthy",
+        "description": "Classroom materials for different grades.",
+        "url": "https://www.mouthhealthy.org/resources/lesson-plans"
+      }
+    ]
+  }
+]
