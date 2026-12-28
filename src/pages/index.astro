@@ -1,0 +1,113 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import Logo from '../components/Logo.astro';
+import BrushRule from '../components/BrushRule.astro';
+import Draft from '../components/Draft.astro';
+import FactSeal from '../components/FactSeal.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import { link } from '../data/topics';
+const [first, ...rest] = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order).slice(0, 4);
+---
+<Base>
+  <section class="navy">
+    <div class="hero">
+      <div>
+        <h1>Your mouth is part of the whole story.</h1>
+        <p class="lede">We're a student-led initiative making dentistry easier to understand, and oral health harder to overlook.</p>
+        <div class="actions"><a class="btn" href={link('/learn/')}>Start learning</a><a class="text-link" href="#about">Read our mission</a></div>
+      </div>
+      <figure>
+        <Logo view="full" label="The Dental Journal logo: a molar with a toothbrush leaning beside it, under the arched words Dental Journal" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="wrap about" id="about">
+    <div>
+      <h2>Our mission</h2>
+      <p class="statement">The Dental Journal aims to educate about dentistry and raise awareness of the importance of oral health. Many people don't realize it, but oral health is connected not only to teeth but to the whole body.</p>
+      <p class="after">Through educational media, interviews with dentists, outreach, community events and more, we hope to inspire dental education and promote oral health.</p>
+    </div>
+    <div><dl class="rows">
+      <div><dt>Research</dt><dd>We read trusted dental and public health sources, then explain them in plain language.</dd></div>
+      <div><dt>Outreach</dt><dd>We want oral health to come up in classrooms and communities, not only in the dentist's chair.</dd></div>
+      <div><dt>Education</dt><dd>We share facts, habits and answers that people can use the same day.</dd></div>
+    </dl><Draft /></div>
+  </section>
+
+  <section class="navy">
+    <div class="wrap why">
+      <FactSeal />
+      <div>
+        <h2>Small problems start silently</h2>
+        <p class="lede">Many oral diseases can be prevented with good daily care and regular visits. The hard part is knowing what to look for before anything hurts. That's the gap we want to close.</p>
+        <div class="actions"><a class="btn" href={link('/learn/early-tooth-decay/')}>See how decay begins</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="top"><h2>Start reading</h2><a href={link('/learn/')}>See everything in Learn</a></div>
+    <div class="reading"><ArticleCard article={first} large /><div class="side">{rest.map((a) => <ArticleCard article={a} />)}</div></div>
+  </section>
+
+  <BrushRule />
+
+  <section class="wrap hope">
+    <h2>What we hope to accomplish</h2>
+    <div>
+      <ol>
+        <li>Make reliable dental information easy to find and easy to read.</li>
+        <li>Talk with dentists, and share what they wish patients knew.</li>
+        <li>Bring oral health education to community events.</li>
+      </ol>
+      <Draft />
+      <p class="more"><a href={link('/initiatives/')}>See what we're planning</a></p>
+    </div>
+  </section>
+
+  <section class="navy">
+    <div class="join">
+      <div><h2>Help us start the conversation</h2>
+        <p class="lede">Students, dental professionals, schools and community groups are all welcome.</p>
+        <div class="actions"><a class="btn" href={link('/get-involved/')}>Get involved</a></div></div>
+      <Logo view="crown" class="peek" />
+    </div>
+  </section>
+</Base>
+<style>
+  .hero { max-width: var(--wide); margin: 0 auto; padding: clamp(2rem, 4vw, 3.5rem) var(--gutter) clamp(3.5rem, 7vw, 6rem); display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .hero .lede { margin-top: 1.6rem; color: var(--rinse); }
+  figure { margin: 0; }
+  figure :global(svg) { display: block; width: 100%; max-height: 660px; }
+  .about { display: grid; grid-template-columns: 1.15fr 1fr; gap: 3.5rem clamp(3rem, 8vw, 7rem); align-items: start; }
+  .statement { font: 400 clamp(1.45rem, 2.7vw, 2.05rem)/1.36 var(--serif); margin: 1.8rem 0 1.5rem; }
+  .after { color: var(--slate); max-width: 56ch; }
+  .about .rows > div { grid-template-columns: 1fr; }
+  .why { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3rem clamp(3rem, 8vw, 7rem); align-items: center; }
+  .why .lede { margin-top: 1.4rem; }
+  .top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 1rem; margin-bottom: 2.8rem; }
+  .reading { display: grid; grid-template-columns: 1.35fr 1fr; gap: 3rem clamp(2.5rem, 6vw, 5rem); }
+  .side { display: grid; gap: 2rem; align-content: start; }
+  .side :global(.card) { grid-template-columns: 130px 1fr; }
+  .side :global(.art) { aspect-ratio: 1; }
+  .side :global(h3) { font-size: 1.4rem; }
+  .hope { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2.5rem clamp(3rem, 8vw, 7rem); }
+  .hope ol { margin: 0; padding: 0; list-style: none; }
+  .hope li { font: 400 clamp(1.3rem, 2.3vw, 1.75rem)/1.35 var(--serif); padding: 1.3rem 0; border-bottom: 1px solid var(--shade); }
+  .hope li:first-child { padding-top: .3rem; }
+  .more { margin-top: 1.6rem; }
+  .join { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: 1.2fr 1fr; gap: 0 4rem; align-items: end; }
+  .join > div { padding: var(--space) 0; }
+  .join .lede { margin-top: 1.2rem; color: var(--rinse); }
+  .join :global(.peek) { width: 100%; height: clamp(230px, 32vw, 400px); display: block; }
+  .join { border-bottom: 1px solid var(--blue); }
+  @media (max-width: 860px) {
+    .hero, .about, .why, .reading, .hope, .join { grid-template-columns: 1fr; }
+    figure :global(svg) { max-height: 430px; }
+    .why > :global(.seal) { margin: 0 auto; }
+    .join > div { padding-bottom: 2.5rem; }
+  }
+  @media (max-width: 480px) { .side :global(.card) { grid-template-columns: 96px 1fr; gap: 1rem; } }
+</style>

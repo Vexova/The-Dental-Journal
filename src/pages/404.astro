@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import { link } from '../data/topics';
+---
+<Base title="Page not found" noindex>
+  <PageHead title="There's a gap here" intro="This page doesn't exist, or it has moved." />
+  <div class="wrap"><a class="btn" href={link('/')}>Back to the homepage</a></div>
+</Base>

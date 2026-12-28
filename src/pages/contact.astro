@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Form from '../components/Form.astro';
+import site from '../data/site.json';
+import { link } from '../data/topics';
+---
+<Base title="Contact" description="How to reach The Dental Journal.">
+  <PageHead title="Say hello" intro="Questions, ideas and corrections are all welcome." />
+  <div class="wrap two">
+    <dl class="rows">
+      {site.email && <div><dt>Email</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>}
+      <div><dt>Instagram</dt><dd><a href={site.instagramMessage}>Send a message</a> or follow <a href={site.instagram}>{site.instagramHandle}</a>.</dd></div>
+      <div><dt>Collaborations</dt><dd>Use the <a href={link('/get-involved/#collaborate')}>collaboration form</a>.</dd></div>
+      <div><dt>Dental concerns</dt><dd>We can't advise on individual symptoms. Please contact a dentist, or emergency services if it's urgent.</dd></div>
+    </dl>
+    <div><h2>Send a message</h2><Form id="contact" subject="General inquiry" button="Send message" ageCheck fields={[
+      { name: 'name', label: 'Your name', auto: 'name' }, { name: 'email', label: 'Email', type: 'email', auto: 'email', help: "We'll only use this to reply." },
+      { name: 'topic', label: 'What is this about?', type: 'select', options: ['A question', 'A correction to an article', 'Media or press', 'Something else'] },
+      { name: 'message', label: 'Message', type: 'textarea', help: "Please don't include health details." }]} /></div>
+  </div>
+</Base>
+<style>
+  .two { display: grid; grid-template-columns: 1fr 1.3fr; gap: 3.5rem clamp(2rem, 7vw, 6rem); align-items: start; } .two .rows > div { grid-template-columns: 1fr; } h2 { margin-bottom: 1.5rem; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+</style>

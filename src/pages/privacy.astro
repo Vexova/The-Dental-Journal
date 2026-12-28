@@ -1,0 +1,16 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Draft from '../components/Draft.astro';
+import site from '../data/site.json';
+---
+<Base title="Privacy" description="What this website collects, and what happens to it.">
+  <PageHead title="Privacy, in plain words" intro="This site has no accounts, no ads and no analytics." />
+  <div class="wrap"><dl class="rows">
+    <div><dt>Forms</dt><dd>When our forms are connected, we receive only what you type into them. Messages are delivered to our email by a service called <a href="https://web3forms.com/privacy">Web3Forms</a>. We use them to reply to you.</dd></div>
+    <div><dt>Young people</dt><dd>If you're under 18, ask a parent or guardian before you send us anything. If you're under 13, please have them write to us instead.</dd></div>
+    <div><dt>Quiz and timer</dt><dd>These run in your browser. Your answers aren't saved or sent.</dd></div>
+    <div><dt>Hosting</dt><dd>This site is hosted on GitHub Pages. GitHub may log visitors' IP addresses for security, as described in its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>.</dd></div>
+    <div><dt>Removal</dt><dd>To have your message deleted, <a href={site.instagramMessage}>contact us on Instagram</a>.</dd></div>
+  </dl><Draft /></div>
+</Base>

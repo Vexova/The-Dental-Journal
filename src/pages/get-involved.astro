@@ -1,0 +1,38 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHead from '../components/PageHead.astro';
+import Draft from '../components/Draft.astro';
+import Form from '../components/Form.astro';
+const you = [{ name: 'name', label: 'Your name', auto: 'name' }, { name: 'email', label: 'Email', type: 'email' as const, auto: 'email', help: "We'll only use this to reply." }];
+---
+<Base title="Get involved" description="Volunteer, collaborate or support dental education with The Dental Journal.">
+  <PageHead title="Get involved" intro="You don't need dental experience. Curiosity and a little time are enough." view="brush" />
+  <div class="wrap">
+    <h2>Four ways to help</h2>
+    <dl class="rows">
+      <div><dt><a href="#volunteer">Volunteer</a></dt><dd>Help research, write, design or run our social posts.</dd></div>
+      <div><dt><a href="#collaborate">Collaborate</a></dt><dd>Represent a school, club, clinic or nonprofit? Suggest something we could do together.</dd></div>
+      <div><dt><a href="#collaborate">Bring us to an event</a></dt><dd>Tell us about a community event where oral health education would fit.</dd></div>
+      <div><dt><a href="#collaborate">Lend your expertise</a></dt><dd>Are you a dental professional? Offer an interview, or check an article for accuracy.</dd></div>
+    </dl>
+    <Draft />
+  </div>
+  <section class="alt" id="volunteer"><div class="wrap two">
+    <div><h2>Volunteer</h2><p>Tell us what you enjoy and roughly how much time you have. We'll reply by email to talk through where you could help.</p><Draft /></div>
+    <Form id="volunteer" subject="Volunteer inquiry" button="Send volunteer inquiry" ageCheck fields={[...you,
+      { name: 'interest', label: 'What would you like to help with?', type: 'select', options: ['Research and writing', 'Design', 'Social media', 'Outreach and events', "I'm not sure yet"] },
+      { name: 'message', label: 'Tell us a little about yourself', type: 'textarea', help: "Please don't include health details." }]} />
+  </div></section>
+  <section id="collaborate"><div class="wrap two">
+    <div><h2>Collaborate</h2><p>Share the idea, who it's for and any dates that matter. A rough thought is fine.</p><Draft /></div>
+    <Form id="collab" subject="Collaboration inquiry" button="Send collaboration inquiry" ageCheck fields={[...you,
+      { name: 'organization', label: 'Organization', auto: 'organization', optional: true },
+      { name: 'kind', label: 'What is this about?', type: 'select', options: ['A joint project', 'A community event', 'An interview with a dental professional', 'Reviewing an article', 'Something else'] },
+      { name: 'message', label: 'Your idea', type: 'textarea' }]} />
+  </div></section>
+</Base>
+<style>
+  .wrap > h2 { margin-bottom: 2rem; } .alt { background: var(--enamel); }
+  .two { display: grid; grid-template-columns: 1fr 1.4fr; gap: 2.5rem clamp(2rem, 7vw, 6rem); } .two h2 { margin-bottom: 1rem; }
+  @media (max-width: 800px) { .two { grid-template-columns: 1fr; } }
+</style>
