@@ -1,0 +1,76 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import ToothMap from '../../components/ToothMap.astro';
+import { link, topics } from '../../data/topics';
+const all = (await getCollection('articles')).sort((a, b) => a.data.order - b.data.order);
+---
+<Base title="Learn" description="Short, sourced articles, an interactive tooth, a brushing guide and a quiz on everyday oral health.">
+  <PageHead title="Learn" intro="Short reads on teeth, gums and everyday care. Every article lists the sources behind it." view="crown" />
+  <div class="wrap"><ToothMap /></div>
+  <div class="tools"><div class="in">
+    <a href={link('/learn/brushing-guide/')}><h2>Brushing guide</h2><p>Five steps, with a two-minute timer to brush along to.</p></a>
+    <a href={link('/learn/quiz/')}><h2>Test yourself</h2><p>Eight quick questions, each explained.</p></a>
+  </div></div>
+  <div class="wrap" id="articles">
+    <div class="bar" hidden>
+      <div class="btns" role="group" aria-label="Filter by topic"><button type="button" data-topic="" aria-pressed="true">All topics</button>{topics.map((t) => <button type="button" data-topic={t.id} aria-pressed="false">{t.name}</button>)}</div>
+      <label>Search articles <input type="search" id="q" /></label>
+    </div>
+    <p class="count" aria-live="polite"></p>
+    {topics.map((t) => (
+      <section id={t.id} class="topic">
+        <div class="about"><h2>{t.name}</h2><p>{t.blurb}</p></div>
+        <div class="grid">{all.filter((a) => a.data.topic === t.id).map((a) => <ArticleCard article={a} />)}</div>
+      </section>
+    ))}
+  </div>
+</Base>
+<style>
+  .tools { background: var(--enamel); }
+  .in { max-width: var(--wide); margin: 0 auto; padding: 0 var(--gutter); display: grid; grid-template-columns: 1fr 1fr; }
+  .in a { padding: 3rem 0; color: var(--ink); text-decoration: none; }
+  .in a + a { border-left: 1px solid var(--shade); padding-left: clamp(1.5rem, 5vw, 4rem); }
+  .in h2 { font-size: clamp(1.6rem, 3vw, 2.2rem); margin-bottom: .4rem; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; text-decoration-color: var(--blue); }
+  .in a:hover h2 { color: var(--blue); }
+  .bar { display: flex; flex-wrap: wrap; gap: 1.2rem 2rem; justify-content: space-between; align-items: end; }
+  .bar[hidden] { display: none; }
+  .btns { display: flex; flex-wrap: wrap; gap: .6rem; }
+  label { font-weight: 500; font-size: .95rem; } input { display: block; margin-top: .3rem; width: min(100%, 17rem); }
+  .count { min-height: 1.7em; margin: 1rem 0 2rem; color: var(--slate); }
+  section { display: grid; grid-template-columns: 1fr 2.2fr; gap: 2rem clamp(2rem, 6vw, 5rem); padding: 3rem 0; border-top: 1px solid var(--shade); }
+  section[hidden] { display: none; }
+  section h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: .7rem; }
+  .about p { color: var(--slate); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 270px), 1fr)); gap: 2.5rem 2rem; }
+  .grid :global(.topic) { display: none; } .grid :global(.card[hidden]) { display: none; }
+  @media (min-width: 640px) { .grid :global(.card:only-child) { grid-column: 1 / -1; grid-template-columns: 1fr 1fr; align-items: center; gap: 2rem; } }
+  @media (max-width: 800px) { section { grid-template-columns: 1fr; } }
+  @media (max-width: 560px) { .in { grid-template-columns: 1fr; } .in a { padding: 2rem 0; } .in a + a { border: 0; border-top: 1px solid var(--shade); padding-left: 0; } }
+</style>
+<script>
+  const root = document.getElementById('articles')!, q = document.querySelector<HTMLInputElement>('#q')!;
+  const btns = [...root.querySelectorAll<HTMLButtonElement>('[data-topic]')], count = root.querySelector('.count')!;
+  let topic = '';
+  root.querySelector<HTMLElement>('.bar')!.hidden = false;
+  const update = () => {
+    const words = q.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    let n = 0;
+    root.querySelectorAll<HTMLElement>('section').forEach((s) => {
+      let here = 0;
+      s.querySelectorAll<HTMLElement>('[data-search]').forEach((c) => {
+        const ok = (!topic || s.id === topic) && words.every((w) => c.dataset.search!.includes(w));
+        c.hidden = !ok; if (ok) here++;
+      });
+      s.hidden = !here; n += here;
+    });
+    btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.topic === topic)));
+    count.textContent = !topic && !words.length ? '' : n ? `${n} article${n === 1 ? '' : 's'}` : 'No articles match. Try another word or topic.';
+  };
+  btns.forEach((b) => b.addEventListener('click', () => { topic = b.dataset.topic!; update(); }));
+  q.addEventListener('input', update);
+  // A menu link to a topic must work even when that topic is filtered out.
+  addEventListener('hashchange', () => { topic = ''; q.value = ''; update(); document.querySelector(location.hash || '#main')?.scrollIntoView(); });
+</script>

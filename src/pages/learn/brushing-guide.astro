@@ -1,0 +1,71 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import d from '../../data/logo.json';
+import steps from '../../data/guide.json';
+import { link } from '../../data/topics';
+---
+<Base title="Brushing guide" description="How to brush your teeth in five steps, with a two-minute timer.">
+  <PageHead title="Brush along with us" intro="Two minutes, twice a day, with fluoride toothpaste. Start the timer, then follow the steps." view="brush" />
+  <section class="wrap timer" aria-labelledby="t-h">
+    <div><h2 id="t-h">Two-minute timer</h2><p>Think of your mouth in four quarters, and give each one 30 seconds.</p></div>
+    <div class="clock">
+      <p class="time" role="timer" aria-live="off">2:00</p>
+      <div class="quarters" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <p class="where" aria-live="polite">Ready when you are.</p>
+      <div class="ctl"><button type="button" class="btn go">Start</button><button type="button" class="reset">Reset</button></div>
+      <noscript>The timer needs JavaScript. Any two-minute timer works.</noscript>
+    </div>
+  </section>
+  <section class="steps"><div class="wrap">
+    <h2>Five steps</h2>
+    <ol>{steps.map((s, i) => (
+      <li>
+        <svg viewBox="40 90 640 700" aria-hidden="true" fill-rule="evenodd">
+          {i === steps.length - 1 ? <><path fill="#3d6199" d="M110 250C110 160 230 130 330 165C430 130 550 160 550 250V480C550 640 460 740 330 740S110 640 110 480Z" /><path fill="none" stroke="#c3d0e6" stroke-width="10" stroke-linecap="round" d="M330 250V600" /></>
+            : <><path fill="#d7d7d2" d={d.tooth} /><path fill="#f2f2ed" d={d.light} /><path fill="#fff" d={d.hi} /></>}
+          <g transform={`translate(${s.x} ${s.y}) rotate(${s.rotate} 600 410)`}><path fill={i === steps.length - 1 ? "#23395d" : "#3d6199"} d={d.brush} /><path fill="#f2f2ed" d={d.blight} /></g>
+        </svg>
+        <div><h3>{i + 1}. {s.title}</h3><p>{s.text}</p></div>
+      </li>))}</ol>
+    <p class="src">Sources: <a href="https://www.mouthhealthy.org/all-topics-a-z/brushing-your-teeth/">MouthHealthy, American Dental Association</a> and <a href="https://www.nidcr.nih.gov/health-info/oral-hygiene">NIDCR, Oral Hygiene</a>. Next, read <a href={link('/learn/flossing/')}>how to clean between your teeth</a>.</p>
+  </div></section>
+</Base>
+<style>
+  .timer { display: grid; grid-template-columns: 1fr 1fr; gap: 2.5rem clamp(2rem, 7vw, 6rem); align-items: center; }
+  .timer h2 { margin-bottom: 1rem; }
+  .time { font: 500 clamp(5rem, 13vw, 8.5rem)/1 var(--serif); font-variant-numeric: lining-nums tabular-nums; }
+  .quarters { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 1.2rem 0 .8rem; }
+  i { height: 10px; border-radius: 5px; background: linear-gradient(var(--navy), var(--navy)) 0 / var(--p, 0%) 100% no-repeat var(--shade); }
+  .ctl { display: flex; gap: .8rem; margin-top: 1.2rem; }
+  .steps { background: var(--rinse); }
+  ol { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, 1fr); gap: 3rem 2.5rem; }
+  li { grid-column: span 2; } li:nth-child(n + 4) { grid-column: span 3; display: grid; grid-template-columns: 1fr 1.3fr; gap: 1.5rem; align-items: center; }
+  li svg { width: 100%; max-height: 300px; }
+  h3 { font-size: 1.6rem; margin: .8rem 0 .5rem; }
+  .steps .src { margin-top: 3rem; } .steps a { color: var(--ink); }
+  @media (max-width: 860px) { .timer { grid-template-columns: 1fr; } ol { grid-template-columns: 1fr; gap: 2rem; } li, li:nth-child(n + 4) { grid-column: auto; display: grid; grid-template-columns: 110px 1fr; gap: 1.2rem; align-items: center; } h3 { margin-top: 0; } }
+</style>
+<script>
+  const $ = <T extends Element>(s: string) => document.querySelector<T>(s)!;
+  const time = $('.time'), where = $('.where'), go = $<HTMLButtonElement>('.go'), bars = document.querySelectorAll<HTMLElement>('.quarters i');
+  const TOTAL = 120, names = ['First quarter: upper right', 'Second quarter: upper left', 'Third quarter: lower left', 'Last quarter: lower right'];
+  let left = TOTAL, endAt = 0, id = 0, last = -1;
+  const say = (t: string) => { if (where.textContent !== t) where.textContent = t; };
+  const draw = () => {
+    const s = Math.ceil(left); time.textContent = `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+    bars.forEach((b, k) => b.style.setProperty('--p', `${Math.max(0, Math.min(1, (TOTAL - left - k * 30) / 30)) * 100}%`));
+  };
+  const stop = () => { clearInterval(id); id = 0; };
+  const tick = () => {
+    left = Math.max(0, (endAt - Date.now()) / 1000); draw();
+    if (!left) { stop(); go.textContent = 'Start again'; say('Done. That was two minutes.'); return; }
+    const k = Math.min(3, Math.floor((TOTAL - left) / 30)); if (k !== last) { last = k; say(names[k]); }
+  };
+  go.addEventListener('click', () => {
+    if (id) { stop(); go.textContent = 'Resume'; say('Paused.'); last = -1; return; }
+    if (!left) left = TOTAL;
+    last = -1; endAt = Date.now() + left * 1000; id = window.setInterval(tick, 200); go.textContent = 'Pause'; tick();
+  });
+  $('.reset').addEventListener('click', () => { stop(); left = TOTAL; last = -1; go.textContent = 'Start'; say('Ready when you are.'); draw(); });
+</script>

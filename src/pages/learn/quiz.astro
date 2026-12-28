@@ -1,0 +1,61 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHead from '../../components/PageHead.astro';
+import quiz from '../../data/quiz.json';
+import { link } from '../../data/topics';
+---
+<Base title="Dental quiz" description="Eight quick questions about teeth, gums and brushing, each with a sourced explanation.">
+  <PageHead title="How well do you know your mouth?" intro="Eight quick questions. No sign-up, and nothing is saved." view="mark" />
+  <div class="wrap">
+    <div id="quiz" data-quiz={JSON.stringify(quiz)}>
+      <noscript>This quiz needs JavaScript. You can read the same facts in our articles.</noscript>
+    </div>
+    <p class="back"><a href={link('/learn/')}>Back to Learn</a></p>
+  </div>
+</Base>
+<style is:global>
+  #quiz { max-width: 720px; min-height: 27rem; }
+  #quiz h2 { font-size: clamp(1.8rem, 4vw, 2.7rem); margin: .6rem 0 1.6rem; }
+  #quiz h2:focus { outline: 0; }
+  #quiz .n { color: var(--slate); }
+  #quiz .opt { display: flex; justify-content: space-between; gap: 1rem; width: 100%; text-align: left; font: 400 1.1rem/1.4 var(--sans); padding: 1.05rem 1.2rem; margin-bottom: .7rem; background: #fff; color: var(--ink); border: 1px solid var(--slate); border-radius: 6px; cursor: pointer; }
+  #quiz .opt:hover:not([aria-disabled]) { border-color: var(--navy); background: var(--enamel); }
+  #quiz .opt[aria-disabled] { cursor: default; }
+  #quiz .right { background: var(--navy); color: var(--enamel); border-color: var(--navy); }
+  #quiz .wrong { border-style: dashed; }
+  #quiz .why { margin: 1.4rem 0; } #quiz .why strong { display: block; }
+  .back { margin-top: 2.5rem; }
+</style>
+<script>
+  type Q = { question: string; options: string[]; answer: number; explanation: string; source: string; url: string };
+  const box = document.getElementById('quiz')!;
+  const qs: Q[] = JSON.parse(box.dataset.quiz!);
+  let i = 0, score = 0;
+  const el = <K extends keyof HTMLElementTagNameMap>(t: K, text = '', cls = '') => { const e = document.createElement(t); e.textContent = text; if (cls) e.className = cls; return e; };
+  const show = (focus = true) => {
+    const q = qs[i], h = el('h2', q.question), why = el('div', '', 'why');
+    why.setAttribute('aria-live', 'polite'); h.tabIndex = -1;
+    const opts = q.options.map((o, k) => {
+      const b = el('button', '', 'opt'); b.type = 'button'; b.append(el('span', o));
+      b.addEventListener('click', () => {
+        if (b.hasAttribute('aria-disabled')) return;
+        const ok = k === q.answer - 1; if (ok) score++;
+        opts.forEach((x, m) => { x.setAttribute('aria-disabled', 'true'); if (m === q.answer - 1) { x.classList.add('right'); x.append(el('span', 'Correct answer')); } });
+        if (!ok) { b.classList.add('wrong'); b.append(el('span', 'Your answer')); }
+        const p = el('p', q.explanation + ' '), a = el('a', `Source: ${q.source}`); a.href = q.url; p.append(a);
+        why.append(el('strong', ok ? "That's right." : 'Not quite.'), p);
+        const next = el('button', i + 1 < qs.length ? 'Next question' : 'See your score', 'btn'); next.type = 'button';
+        next.addEventListener('click', () => { i++; i < qs.length ? show() : end(); }); box.append(next);
+      });
+      return b;
+    });
+    box.replaceChildren(el('p', `Question ${i + 1} of ${qs.length}`, 'n'), h, ...opts, why);
+    if (focus) h.focus();
+  };
+  const end = () => {
+    const h = el('h2', `You got ${score} of ${qs.length}`), again = el('button', 'Try again', 'btn'); h.tabIndex = -1; again.type = 'button';
+    again.addEventListener('click', () => { i = score = 0; show(); });
+    box.replaceChildren(h, el('p', score === qs.length ? 'A perfect score. Now try it on someone at home.' : 'Every question links to its source, so you can read more on any that caught you out.'), el('br'), again); h.focus();
+  };
+  show(false);
+</script>
