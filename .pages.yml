@@ -1,0 +1,125 @@
+# Editing screens for https://app.pagescms.org
+media:
+  input: public/uploads
+  output: /uploads
+content:
+  - name: articles
+    label: Articles
+    type: collection
+    path: src/content/articles
+    filename: '{primary}.md'
+    view: { primary: title, fields: [title, topic, sourcesChecked] }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: summary, label: Short summary, type: text, required: true }
+      - name: topic
+        label: Topic
+        type: select
+        required: true
+        options:
+          values:
+            - { value: hygiene, label: Daily care }
+            - { value: conditions, label: Common conditions }
+            - { value: whole-body, label: Whole-body health }
+      - name: art
+        label: Illustration
+        type: select
+        required: true
+        options: { values: [crown, roots, brush, whole, gap, shine, tips] }
+      - { name: order, label: Position (lower comes first), type: number }
+      - { name: sourcesChecked, label: Date sources were checked, type: date, required: true }
+      - { name: reviewedBy, label: Reviewed by (dental professional), type: string }
+      - name: sources
+        label: Sources (at least one)
+        type: object
+        list: true
+        required: true
+        fields:
+          - { name: title, label: Page title, type: string, required: true }
+          - { name: publisher, label: Publisher, type: string, required: true }
+          - { name: url, label: Link, type: string, required: true }
+      - { name: body, label: Article, type: rich-text }
+  - name: initiatives
+    label: Initiatives
+    type: collection
+    path: src/content/initiatives
+    filename: '{primary}.md'
+    view: { primary: title, fields: [title, status] }
+    fields:
+      - { name: title, label: Title, type: string, required: true }
+      - { name: summary, label: Short summary, type: text, required: true }
+      - name: status
+        label: Status
+        type: select
+        required: true
+        options:
+          values:
+            - { value: planned, label: Planned }
+            - { value: in-progress, label: Under way }
+            - { value: completed, label: Completed }
+      - { name: order, label: Position (lower comes first), type: number }
+      - { name: date, label: Date, type: date }
+      - { name: photo, label: Photo, type: image }
+      - { name: photoAlt, label: Describe the photo (required with a photo), type: string }
+      - { name: draft, label: Still needs approval, type: boolean }
+      - { name: body, label: Full story (shown once completed), type: rich-text }
+  - name: resources
+    label: Resource links
+    type: file
+    path: src/data/resources.json
+    list: true
+    fields:
+      - { name: audience, label: Audience, type: string, required: true }
+      - name: items
+        label: Links
+        type: object
+        list: true
+        fields:
+          - { name: title, label: Title, type: string, required: true }
+          - { name: publisher, label: Publisher, type: string, required: true }
+          - { name: description, label: Description, type: string }
+          - { name: url, label: Link, type: string, required: true }
+  - name: faqs
+    label: Common questions
+    type: file
+    path: src/data/faqs.json
+    list: true
+    fields:
+      - { name: question, label: Question, type: string, required: true }
+      - { name: answer, label: Answer, type: text, required: true }
+      - { name: source, label: Source name, type: string }
+      - { name: url, label: Source link, type: string }
+  - name: facts
+    label: Did you know facts
+    type: file
+    path: src/data/facts.json
+    list: true
+    fields:
+      - { name: text, label: Fact, type: text, required: true }
+      - { name: source, label: Source name, type: string, required: true }
+      - { name: url, label: Source link, type: string, required: true }
+  - name: quiz
+    label: Quiz
+    type: file
+    path: src/data/quiz.json
+    list: true
+    fields:
+      - { name: question, label: Question, type: string, required: true }
+      - { name: options, label: Answers, type: string, list: true }
+      - { name: answer, label: 'Number of the correct answer (1 is the first)', type: number, required: true }
+      - { name: explanation, label: Explanation, type: text, required: true }
+      - { name: source, label: Source name, type: string, required: true }
+      - { name: url, label: Source link, type: string, required: true }
+  - name: site
+    label: Site settings
+    type: file
+    path: src/data/site.json
+    fields:
+      - { name: name, label: Organization name, type: string }
+      - { name: description, label: Search description, type: text }
+      - { name: instagram, label: Instagram link, type: string }
+      - { name: instagramHandle, label: Instagram handle, type: string }
+      - { name: instagramMessage, label: Instagram message link, type: string }
+      - { name: email, label: Public email, type: string }
+      - { name: web3formsAccessKey, label: Web3Forms access key, type: string }
+      - { name: showDraftTags, label: Show draft labels, type: boolean }
